@@ -300,7 +300,9 @@ sai-ram-diagnostic/
 │   ├── models/
 │   ├── routes/
 │   ├── package.json
-│   └── index.js
+│   ├── config/
+│   ├── scripts/seed.js
+│   └── server.js
 │
 ├── frontend/
 │   ├── src/
@@ -317,6 +319,13 @@ sai-ram-diagnostic/
 ```
 
 ## ⚙️ Local Setup
+
+Use Node.js 24, npm and an isolated development MongoDB database. Run backend and frontend in separate terminals starting at the repository root. Both directories provide `.env.example` templates.
+
+**Demo walkthrough** — Browse tests, create a fictional patient and book an available test. Review the booking as a patient. In a separate session, sign in with your locally seeded administrator to update the status. Never enter real patient information into a demo.
+
+[Booking controller](backend/controllers/bookingController.js) · [Offline tests](backend/test/booking.test.js) · [Test catalogue seed](backend/scripts/seed.js)
+
 
 ### Prerequisites
 
@@ -362,6 +371,9 @@ Never commit `.env` or secret credentials to GitHub.
 ### 4. Start the Backend
 
 ```bash
+# Check MONGODB_URI first. Use a local development database.
+npm test
+npm run seed
 npm start
 ```
 
@@ -397,6 +409,10 @@ npm run dev
 ```
 
 The frontend will then be available through the local Vite development server.
+
+### Database initialization
+
+The seed script creates or updates tests by name. With ADMIN_EMAIL and ADMIN_PASSWORD configured it also creates or updates that administrator, including their password and role. Use fictional data. Never run the seed against a shared database without reviewing its impact. Check the running API at http://localhost:5000/api/health.
 
 ## 🌐 Production Deployment
 
